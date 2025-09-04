@@ -11,6 +11,12 @@ import sys
 import inflect
 import json
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.getenv("APIKEY")
+print(api_key)
 def main():
     coin = get_user_bitcoin()
     get_price(coin)    
@@ -30,7 +36,7 @@ def get_user_bitcoin():
 
 def get_price(bitcoin):
     try:
-        response = requests.get("https://rest.coincap.io/v3/assets/bitcoin?apiKey=8e469a465eb7e16ced8272b7802f7a3681931004f03e5649fd30ede6261add52")
+        response = requests.get(f"https://rest.coincap.io/v3/assets/bitcoin?{api_key}")
     except requests.RequestException:
         sys.exit("Something went wrong with your API")
         
